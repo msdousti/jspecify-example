@@ -1,4 +1,4 @@
-A sample project that uses JSpecify + Google's Error Prone + NullAway
+A sample project that uses JSpecify + Checker Framework
 
 If you compile the project:
 
@@ -9,12 +9,12 @@ mvn clean compile
 It will fail with an error, because we pass `null` to a function that does not accept `null` arguments:
 
 ```
-[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project my-app: Compilation failure
-[ERROR] /private/tmp/maven-multi/my-app/src/main/java/com/example/app/MyClass.java:[8,43] [NullAway] passing @Nullable parameter 'null' where @NonNull is required
-[ERROR]     (see http://t.uber.com/nullaway )
+[ERROR] /private/tmp/maven-multi/my-app/src/main/java/com/example/app/MyClass.java:[8,43] [argument] incompatible argument for parameter s of Strings.getLen.
+[ERROR]   found   : null (NullType)
+[ERROR]   required: @Initialized @NonNull String
 ```
 
-Instead of Google's Error Prone + NullAway, one can use another static analysis tool: **Checker Framework**.
+Instead of Checker Framework, one can use another static analysis tool: **Google's Error Prone + NullAway**.
 
 > NullAway, an annotation-based nullness checker for Java, is actually built on top of Google's Error Prone, 
 > and both tools utilize the Checker Framework dataflow analysis infrastructure internally.
